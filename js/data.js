@@ -234,7 +234,7 @@ const OTHER_WORKS = [
     description: "The Wailers — Låt",
     year: "1968",
     quote: "",
-    link: "",
+    link: "https://www.youtube.com/watch?v=d6UKVNPyBZI&t=2s",
     coverColors: ["#7a6f4b", "#403a20"],
   },
   { id: "work-7", title: "Verk 7 — titel saknas", coverColors: ["#c98a4b", "#7c4a2d"] },
