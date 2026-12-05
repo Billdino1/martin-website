@@ -75,28 +75,32 @@ booksGrid.innerHTML = BOOKS.map(
 ).join("");
 
 /* ==========================================================================
-   Works — andra verk (pictures + titles grid)
+   Works — andra verk & musik (pictures + titles grids)
    ========================================================================== */
-const otherWorksGrid = document.getElementById("otherWorksGrid");
-otherWorksGrid.innerHTML = OTHER_WORKS.map((work) => {
-  const titleHtml = work.link
-    ? `<a href="${work.link}" target="_blank" rel="noopener">${work.title}</a>`
-    : work.title;
-  const coverInner = work.cover
-    ? `<img src="${work.cover}" alt="${work.title}" class="other-work-cover-img">`
-    : "";
-  const coverHtml = work.link
-    ? `<a href="${work.link}" target="_blank" rel="noopener" class="other-work-cover" ${work.cover ? "" : `style="background: linear-gradient(160deg, ${work.coverColors[0]}, ${work.coverColors[1]})"`}>${coverInner}</a>`
-    : `<div class="other-work-cover" ${work.cover ? "" : `style="background: linear-gradient(160deg, ${work.coverColors[0]}, ${work.coverColors[1]})"`}>${coverInner}</div>`;
-  return `
-  <article class="other-work-card fade-up">
-    ${coverHtml}
-    <h4 class="other-work-title">${titleHtml}</h4>
-    ${work.description ? `<p class="other-work-desc">${work.description}</p>` : ""}
-    ${work.year ? `<span class="other-work-year">${work.year}</span>` : ""}
-    ${work.quote ? `<p class="other-work-quote">&ldquo;${work.quote}&rdquo;</p>` : ""}
-  </article>`;
-}).join("");
+function renderWorkCards(items) {
+  return items.map((work) => {
+    const titleHtml = work.link
+      ? `<a href="${work.link}" target="_blank" rel="noopener">${work.title}</a>`
+      : work.title;
+    const coverInner = work.cover
+      ? `<img src="${work.cover}" alt="${work.title}" class="other-work-cover-img">`
+      : "";
+    const coverHtml = work.link
+      ? `<a href="${work.link}" target="_blank" rel="noopener" class="other-work-cover" ${work.cover ? "" : `style="background: linear-gradient(160deg, ${work.coverColors[0]}, ${work.coverColors[1]})"`}>${coverInner}</a>`
+      : `<div class="other-work-cover" ${work.cover ? "" : `style="background: linear-gradient(160deg, ${work.coverColors[0]}, ${work.coverColors[1]})"`}>${coverInner}</div>`;
+    return `
+    <article class="other-work-card fade-up">
+      ${coverHtml}
+      <h4 class="other-work-title">${titleHtml}</h4>
+      ${work.description ? `<p class="other-work-desc">${work.description}</p>` : ""}
+      ${work.year ? `<span class="other-work-year">${work.year}</span>` : ""}
+      ${work.quote ? `<p class="other-work-quote">&ldquo;${work.quote}&rdquo;</p>` : ""}
+    </article>`;
+  }).join("");
+}
+
+document.getElementById("otherWorksGrid").innerHTML = renderWorkCards(OTHER_WORKS);
+document.getElementById("musicGrid").innerHTML = renderWorkCards(MUSIC);
 
 /* ==========================================================================
    Right Now — loaded from Supabase (see js/config.js); falls back to the

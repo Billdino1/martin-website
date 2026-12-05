@@ -171,6 +171,21 @@ const BOOKS = [
   },
 ];
 
+/* ---- Musik ------------------------------------------------------------------
+   Blank slots for songs — same shape as OTHER_WORKS below.
+   Add a `cover: "images/covers/your-file.jpg"` to swap in a real picture;
+   leave it out and the card falls back to a plain gradient tile.
+   `description`, `year`, `quote`, and `link` (URL to the song/video) are optional.
+--------------------------------------------------------------------------- */
+const MUSIC = [
+  { id: "music-1", title: "Låt 1 — titel saknas", coverColors: ["#4b6a8a", "#2a3d52"] },
+  { id: "music-2", title: "Låt 2 — titel saknas", coverColors: ["#7a5c3d", "#3d2e1f"] },
+  { id: "music-3", title: "Låt 3 — titel saknas", coverColors: ["#6a4b7a", "#332040"] },
+  { id: "music-4", title: "Låt 4 — titel saknas", coverColors: ["#4b7a5e", "#20402e"] },
+  { id: "music-5", title: "Låt 5 — titel saknas", coverColors: ["#7a4b4b", "#402020"] },
+  { id: "music-6", title: "Låt 6 — titel saknas", coverColors: ["#7a6f4b", "#403a20"] },
+];
+
 /* ---- Andra verk (other works) ---------------------------------------------
    Blank slots for pictures + titles — same idea as the BOOKS placeholders.
    Add a `cover: "images/covers/your-file.jpg"` to swap in a real picture;
@@ -252,7 +267,7 @@ const NOTES = [];
    Keep these short and specific — texture, not description.
 --------------------------------------------------------------------------- */
 const FAVORITES = [
-  "Rain on a tin roof, heard from inside",
+  "Caramelized bananas",
   "The harbor at Lysekil, just before the boats go out",
   "A radio left on in another room",
   "The particular quiet of a house after everyone's gone to bed",
