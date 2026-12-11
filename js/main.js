@@ -11,6 +11,29 @@ document.querySelector(".nav-toggle")?.addEventListener("click", () => {
 });
 
 /* ==========================================================================
+   Intro — scroll "into" the name, then reveal the header/site
+   ========================================================================== */
+const introWrap = document.getElementById("introWrap");
+const introName = document.getElementById("introName");
+const introScroll = document.getElementById("introScroll");
+
+function updateIntro() {
+  const rect = introWrap.getBoundingClientRect();
+  const scrollable = introWrap.offsetHeight - window.innerHeight;
+  const progress = Math.min(Math.max(-rect.top / scrollable, 0), 1);
+
+  introName.style.transform = `scale(${1 + progress * 9})`;
+  introName.style.opacity = String(Math.max(1 - progress * 1.6, 0));
+  introScroll.style.opacity = String(Math.max(1 - progress * 4, 0));
+
+  document.body.classList.toggle("intro-done", progress >= 0.98);
+}
+
+updateIntro();
+window.addEventListener("scroll", updateIntro, { passive: true });
+window.addEventListener("resize", updateIntro);
+
+/* ==========================================================================
    Hero — random book, non-repeating quote cycle per book
    ========================================================================== */
 const HERO_STATE_KEY = "heroQuoteState";
