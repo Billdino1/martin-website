@@ -2,6 +2,7 @@
    Header / site name
    ========================================================================== */
 document.getElementById("siteName").textContent = SITE.name;
+document.getElementById("introName").textContent = SITE.name;
 document.getElementById("footerName").textContent = `© ${new Date().getFullYear()} ${SITE.name}`;
 document.title = `${SITE.name} — ${SITE.tagline}`;
 
